@@ -1,10 +1,15 @@
 # HackingWithSwift
 
-## Work from Paul Hudson's website
+Work from Paul Hudson's website
 
 ### Random questions while following it
 
 
-- [] Day 01: What kind of optimisations by Swift for constant vs variable
-- [] Day 02: String interpolation vs conversion in `print()` -  `\(num)` vs `String(num)`
-- [] Day 02: Why/How does Int become Double implicitly?
+- [ ] Day 01: What kind of optimisations by Swift for constant vs variable
+- [ ] Day 02: String interpolation vs conversion in `print()` -  `\(num)` vs `String(num)`
+- [ ] Day 02: Why/How does Int become Double implicitly?
+- [ ] Day 03: Big O for Array, Dicitionary, Set, Enum
+- [ ] Day 03: `[String: Int][key]` returns `Int?` vs `[String: Int?][key]` returns `Int??`
+- [ ] Day 03: Creating Set from Array vs from Array literal
+
+
