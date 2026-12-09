@@ -11,5 +11,6 @@ Work from Paul Hudson's website
 - [ ] Day 03: Big O for Array, Dicitionary, Set, Enum
 - [ ] Day 03: `[String: Int][key]` returns `Int?` vs `[String: Int?][key]` returns `Int??`
 - [ ] Day 03: Creating Set from Array vs from Array literal
+- [ ] Day 04: declare and initialize vs allocate and addign/initialize 
 
 
