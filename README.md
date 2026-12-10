@@ -16,6 +16,7 @@ Work from Paul Hudson's website
 - [ ] Day 06: .isMultiple(of:) vs %  
 - [ ] Day 06: How to write a simple tester for FizzBuzz 
 - [ ] Day 07: function composition vs nested functions
+- [ ] Day 08: Is Error just a label for a condition where our function 'exits'(throws) 
 
  
 
