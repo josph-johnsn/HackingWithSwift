@@ -2,7 +2,7 @@
 
 Work from Paul Hudson's website
 
-### Random questions while following it
+### Random questions that pop into my head
 
 
 - [ ] Day 01: What kind of optimisations by Swift for constant vs variable
@@ -17,6 +17,8 @@ Work from Paul Hudson's website
 - [ ] Day 06: How to write a simple tester for FizzBuzz 
 - [ ] Day 07: function composition vs nested functions
 - [ ] Day 08: Is Error just a label for a condition where our function 'exits'(throws) 
+- [ ] Day 10: Are Structs just fancier Tuples with names? 
+- [ ] Day 10: Are property observers just functions at EOD
 
  
 
