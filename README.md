@@ -15,6 +15,8 @@ Work from Paul Hudson's website
 - [ ] Day 06: How autoincrement works under hood in loops
 - [ ] Day 06: .isMultiple(of:) vs %  
 - [ ] Day 06: How to write a simple tester for FizzBuzz 
+- [ ] Day 07: function composition vs nested functions
+
  
 
 
