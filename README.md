@@ -19,7 +19,7 @@ Work from Paul Hudson's website
 - [ ] Day 08: Is Error just a label for a condition where our function 'exits'(throws) 
 - [ ] Day 10: Are Structs just fancier Tuples with names? 
 - [ ] Day 10: Are property observers just functions at EOD
-
- 
-
+- [ ] Day 13: So protocols help decouple capability from ‘objects’ (OOP)?
+- [ ] Day 13: How does Swift know opaque return types? 
+- [ ] Day 13: How do extensions actually work underhood? 
 
