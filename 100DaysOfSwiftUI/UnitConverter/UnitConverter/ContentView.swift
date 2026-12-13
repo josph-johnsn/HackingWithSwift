@@ -12,17 +12,21 @@ struct ContentView: View {
 		case celsius, fahrenheit, kelvin
 	}
 	
-	
 	@State private var input = 0.0
 	@State private var inputUnit = TempUnit.celsius
 	@State private var outputUnit = TempUnit.celsius
-	let inputUnits: [TempUnit] = [.celsius, .fahrenheit, .kelvin]
-	let outputUnits: [TempUnit] = [.celsius, .fahrenheit, .kelvin]
-	
+	let units: [TempUnit] = [.celsius, .fahrenheit, .kelvin]
 	@FocusState private var isFocused: Bool
 	
-	var output: Double {		//TODO: standin
-		input * 4
+	var output: Double {
+		switch outputUnit {
+		case .celsius:
+			return middleValue
+		case .fahrenheit:
+			return (middleValue * 1.8) + 32
+		case .kelvin:
+			return middleValue + 273.15
+		}
 	}
 	
 	var middleValue: Double {	//celsius is middle value
@@ -30,9 +34,9 @@ struct ContentView: View {
 		case .celsius:
 			return input
 		case .fahrenheit:
-			return input * 1.8 + 32
+			return (input - 32) / 1.8
 		case .kelvin:
-			return input + 273
+			return input - 273.15
 		}
 	}
 	
@@ -52,8 +56,8 @@ struct ContentView: View {
 				}
 				
 				Section("Output") {
-					Text(output, format: .number)
-					Picker("Input Unit", selection: $inputUnit) {
+					Text(output, format: .number.precision(.fractionLength(2)))
+					Picker("Output Unit", selection: $outputUnit) {
 						ForEach(units, id:\.self) {
 							Text($0.rawValue)
 						}
@@ -62,9 +66,8 @@ struct ContentView: View {
 			}
 			.navigationTitle("Converter")
 			.toolbar {
-				if isFocused {
-					Button("Done") { isFocused = false }
-				}
+				Button("Done") { isFocused = false }
+					.disabled(!isFocused)
 			}
 		}
 	

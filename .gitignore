@@ -1,3 +1,4 @@
  .DS_Store
 *.xcodeproj
-../WeSplit/WeSplit/Assets.xcassets/
+100DaysOfSwiftUI/WeSplit/WeSplit/Assets.xcassets/
+100DaysOfSwiftUI/UnitConverter/UnitConverter/Assets.xcassets/
