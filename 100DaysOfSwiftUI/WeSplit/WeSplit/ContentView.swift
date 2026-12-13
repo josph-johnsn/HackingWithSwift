@@ -7,15 +7,15 @@ struct ContentView: View {
 	@FocusState private var amountIsFocused: Bool
 	let tipPercentages = [10, 15, 20, 25, 0]
 	
-	
 	var tipValue: Double {
 		checkAmount/100 * Double(tipPercentage)
 	}
+	var totalAmount: Double {
+		return checkAmount + tipValue
+	}
 	var totalPerPerson: Double {
 		let peopleCount = Double(numberOfPeople + 2) //important
-		let tipValue = checkAmount/100 * Double(tipPercentage)
-		let total = checkAmount + tipValue
-		return total/peopleCount
+		return totalAmount/peopleCount
 	}
 	
 	var body: some View {
@@ -33,11 +33,14 @@ struct ContentView: View {
 				}
 				Section("Tip Percentage"){
 					Picker("Tip", selection: $tipPercentage) {
-						ForEach(tipPercentages, id: \.self) {
+						ForEach(0..<101) {
 							Text($0, format: .percent)
 						}
-					}.pickerStyle(.segmented)
+					}.pickerStyle(.navigationLink)
 					Text(tipValue, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
+				}
+				Section("Total Amount") {
+					Text(totalAmount, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
 				}
 				Section("Total Per Person") {
 					Text(totalPerPerson, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
