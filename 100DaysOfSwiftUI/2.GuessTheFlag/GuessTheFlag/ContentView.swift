@@ -29,9 +29,7 @@ struct ContentView: View {
 				Button {
 					flagTapped(number)
 				} label: {
-					Image(countries[number])
-						.clipShape(.capsule)
-						.shadow(radius: 5)
+					FlagImage(flagName: countries[number])
 				}
 			}
 			Text("Score: \(score)")
@@ -81,6 +79,15 @@ struct ContentView: View {
 		correctAnswer = Int.random(in: 0...2)
 		score = 0
 		soFar = 0
+	}
+}
+
+struct FlagImage: View {
+	var flagName: String
+	var body: some View {
+		Image(flagName)
+			.clipShape(.capsule)
+			.shadow(radius: 5)
 	}
 }
 
