@@ -16,23 +16,43 @@ struct ContentView: View {
 	@State private var errorMessage = ""
 	@State private var showingError = false
 	
+	var score: Int {
+		var letterScore = usedWords.reduce(0) { total, word in
+			total + (word.count*2)
+		}
+		return letterScore + usedWords.count
+	}
+	
     var body: some View {
 		NavigationStack {
-			List {
-				Section {
-					TextField("Enter your word", text: $newWord)
-						.textInputAutocapitalization(.never)
-				}
-				Section {
-					ForEach(usedWords, id: \.self) { word in
-						HStack {
-							Image(systemName: "\(word.count).circle")
-							Text(word)
+			ZStack(alignment: .bottom) {
+				List {
+					Section {
+						TextField("Enter your word", text: $newWord)
+							.textInputAutocapitalization(.never)
+					}
+					Section {
+						ForEach(usedWords, id: \.self) { word in
+							HStack {
+								Image(systemName: "\(word.count).circle")
+								Text(word)
+							}
 						}
 					}
 				}
+				Text("\(score)")
+					.font(.largeTitle)
+					.bold()
+					.padding(.horizontal, 20)
+					.padding(.vertical, 8)
+					.glassEffect()
+					.shadow(radius: 2)
 			}
+			
 			.navigationTitle(rootWord)
+			.toolbar {
+				Button("Restart", action: restartGame)
+			}
 			.onSubmit(addNewWord)
 			.onAppear(perform: startGame)
 			.alert(errorTitle, isPresented: $showingError) {
@@ -46,7 +66,10 @@ struct ContentView: View {
 	func addNewWord() {
 		let answer = newWord.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
 		
-		guard answer.count > 0 else { return }
+		guard answer.count > 2 else {
+			wordError(title: "Too short", message: "Just one letter more")
+			return
+		}
 		guard isOriginal(word: answer) else {
 			wordError(title: "Word already used", message: "Be original")
 			return
@@ -57,6 +80,10 @@ struct ContentView: View {
 		}
 		guard isReal(word: answer) else {
 			wordError(title: "Word not recognized", message: "Making shit up?")
+			return
+		}
+		guard answer != rootWord else {
+			wordError(title: "Same word", message: "Atleast make an effort")
 			return
 		}
 		withAnimation {
@@ -70,7 +97,7 @@ struct ContentView: View {
 		//find URL in bundle
 		if let startWordsURL = Bundle.main.url(forResource: "start", withExtension: "txt") {
 			//load contents
-			if let startWords = try? String(contentsOf: startWordsURL) {
+			if let startWords = try? String(contentsOf: startWordsURL, encoding: .utf8) {
 				//make loaded string into array of strings
 				let allWords = startWords.components(separatedBy: "\n")
 				//pick random word from array
@@ -111,6 +138,13 @@ struct ContentView: View {
 		errorMessage = message
 		showingError = true
 	}
+	
+	func restartGame() {
+		startGame()
+		usedWords.removeAll()
+	}
+	
+	
 }
 
 #Preview {
