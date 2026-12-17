@@ -16,6 +16,9 @@ struct ContentView: View {
 	
 	@State private var soFar = 0
 	@State private var gameEnd = false
+	//animation variables:
+	@State private var rotationAngles = [0.0, 0.0, 0.0]
+	@State private var selectedFlag : Int?
 	
     var body: some View {
 		VStack(spacing: 30) {
@@ -27,10 +30,18 @@ struct ContentView: View {
 			}
 			ForEach(0..<3) { number in
 				Button {
-					flagTapped(number)
+					withAnimation {
+						rotationAngles[number] += 360
+						selectedFlag = number
+					} completion: {				//runs AFTER animation completes
+						flagTapped(number)		//outside help for this fix
+					}
 				} label: {
 					FlagImage(flagName: countries[number])
 				}
+				.rotation3DEffect(.degrees(rotationAngles[number]), axis: (x: 0, y: 1, z: 0))
+				.opacity(selectedFlag == nil || selectedFlag == number ? 1 : 0.25)
+				.scaleEffect(selectedFlag == nil || selectedFlag == number ? 1 : 0.75)
 			}
 			Text("Score: \(score)")
 				.font(.title.bold())
@@ -72,6 +83,7 @@ struct ContentView: View {
 			countries.shuffle()
 			correctAnswer = Int.random(in: 0...2)
 		}
+		selectedFlag = nil
 	}
 	
 	func reset() {
@@ -79,6 +91,7 @@ struct ContentView: View {
 		correctAnswer = Int.random(in: 0...2)
 		score = 0
 		soFar = 0
+		selectedFlag = nil
 	}
 }
 
