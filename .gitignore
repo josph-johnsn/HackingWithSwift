@@ -4,7 +4,10 @@
 100DaysOfSwiftUI/1c.UnitConverter/UnitConverter/Assets.xcassets/
 100DaysOfSwiftUI/3.ViewsAndModifiers/ViewsAndModifiers/Assets.xcassets/
 100DaysOfSwiftUI/3c.RockPaperScissors/RockPaperScissors/Assets.xcassets/
-6.Animation/Animation/AnimationApp.swift
-6.Animation/Animation/Assets.xcassets/
-6.Animation/Animation/ContentView.swift
-
+100DaysOfSwiftUI/6.Animation/Animation/AnimationApp.swift
+100DaysOfSwiftUI/6.Animation/Animation/Assets.xcassets/
+100DaysOfSwiftUI/6.Animation/Animation/ContentView.swift
+100DaysOfSwiftUI/6c.Edutainment/Edutainment/Assets.xcassets/
+100DaysOfSwiftUI/6c.Edutainment/Edutainment/EdutainmentApp.swift
+100DaysOfSwiftUI/7.iExpense/iExpense/Assets.xcassets/
+100DaysOfSwiftUI/7.iExpense/iExpense/iExpenseApp.swift

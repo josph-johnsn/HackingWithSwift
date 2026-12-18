@@ -4,7 +4,7 @@
 //
 //  Created by Joseph on 18/12/26.
 //
-
+import Observation
 import SwiftUI
 
 struct ExpenseItem: Identifiable, Codable {
@@ -21,7 +21,22 @@ class Expenses {
 			if let encoded = try? JSONEncoder().encode(items) {
 				UserDefaults.standard.set(encoded, forKey: "Items")
 			}
+			print(items.count)
+			for item in items {
+				print("\(item.name):\(item.amount)", terminator: " ")
+			}
 		}
+	}
+	//cannot use @AppStorage because it is tied to Views,
+	//works for primitive types, here its a refernce type
+	//cannot be shared between Views like @Observable
+	
+	var personalItems: [ExpenseItem] {
+		items.filter { $0.type == "Personal" }
+	}
+	
+	var businessItems: [ExpenseItem] {
+		items.filter { $0.type == "Business" }
 	}
 	
 	init() {
@@ -38,29 +53,51 @@ class Expenses {
 struct ContentView: View {
 	@State private var showingAddExpense = false
 	@State private var expenses = Expenses()
-    
+	
 	var body: some View {
 		NavigationStack {
 			List {
-				ForEach(expenses.items) { item in
-					HStack {
-						VStack(alignment: .leading) {
-							Text(item.name)
-								.font(.headline)
-							Text(item.type)
+				Section("Personal") {
+					ForEach(expenses.personalItems) { item in
+						HStack {
+							VStack(alignment: .leading) {
+								Text(item.name)
+									.font(.headline)
+								Text(item.type)
+							}
+							
+							Spacer()
+							Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
+								.modifier(NumberStyle(moneyAmount: item.amount))
 						}
-						
-						Spacer()
-						Text(item.amount, format: .currency(code: "USD"))
+					}
+					.onDelete { offsets in
+						removeFilteredItems(at: offsets, from: expenses.personalItems)
 					}
 				}
-				.onDelete(perform: removeItems)
+				
+				Section("Business") {
+					ForEach(expenses.businessItems) { item in
+						HStack {
+							VStack(alignment: .leading) {
+								Text(item.name)
+									.font(.headline)
+								Text(item.type)
+							}
+							
+							Spacer()
+							Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
+								.modifier(NumberStyle(moneyAmount: item.amount))
+						}
+					}
+					.onDelete { offsets in
+						removeFilteredItems(at: offsets, from: expenses.businessItems)
+					}
+				}
 			}
 			.navigationTitle("iExpense")
 			.toolbar {
 				Button("Add Expense", systemImage: "plus") {
-					//let expense = ExpenseItem(name: "Test", type: "Personal", amount: 5)
-					//expenses.items.append(expense)
 					showingAddExpense = true
 				}
 				EditButton()
@@ -71,10 +108,32 @@ struct ContentView: View {
 		}
     }
 	
-	func removeItems(at offsets: IndexSet) {
-		expenses.items.remove(atOffsets: offsets)
+	func removeFilteredItems(at offsets: IndexSet, from filteredItems: [ExpenseItem]) {
+		for offset in offsets {
+			let id = filteredItems[offset].id
+			expenses.items.removeAll { $0.id == id }
+		}
 	}
 }
+
+struct NumberStyle: ViewModifier {
+	let moneyAmount: Double
+	func body(content: Content) -> some View {
+		
+		switch moneyAmount {
+		case ..<10:
+			content
+				.foregroundStyle(.green)
+		case 10...100:
+			content
+				.foregroundStyle(.orange)
+		default:
+			content
+				.foregroundStyle(.red)
+		}
+	}
+}
+
 
 #Preview {
     ContentView()
